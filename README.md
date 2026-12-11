@@ -1,15 +1,16 @@
-### Hi, I'm Zidane 👋
+### Hi, I'm Zidane (Zeidane Cheikh) 👋
 
-- 🎓 Final-year Software Engineering student at Taylor's University, Malaysia
-- 💻 Learning to build and ship real software, one project at a time
-- 🌱 Currently working with: Java, HTML, CSS, JavaScript, Git
-- 🎯 Goal: build real projects with real users
+- 🎓 Second-year BSc (Hons) Software Engineering student at Taylor's University, Malaysia
+- 💻 I build and deploy full-stack web apps with Next.js and Supabase, and add AI features that are checked against real data
+- 🌱 Working with: TypeScript, Next.js, React, Tailwind CSS, Supabase, Vitest, the Claude API
+- 🎯 Looking for an AI application or software engineering internship from September 2027, in Malaysia or remote
 
-📫 cheikhndb575@gmail.com · [LinkedIn](https://www.linkedin.com/in/zidane-sheikh-607a1a366)
+📫 cheikhndb575@gmail.com · [LinkedIn](https://www.linkedin.com/in/zidane-s-607a1a366) · [Portfolio](https://masterzeidane.vercel.app)
 
 ---
 
 #### Projects
-- **CSC61204 Quiz App** — Java quiz app (university group project)
-
-*More coming as I build them.*
+- **Daily Log**: daily log app with an AI weekly review, 375+ automated tests ([live](https://daily-log-plum.vercel.app))
+- **DeedTracker**: habit and worship tracker (in progress)
+- **Restaurant website demos**: demos built for local restaurants and pitched to their owners
+- **CSC61204 Quiz App**: Java quiz app (university group project, team lead)
