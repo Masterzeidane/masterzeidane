@@ -14,10 +14,11 @@ export const person = {
   github: "https://github.com/Masterzeidane",
 };
 
-// PLACEHOLDER: export your 1-page CV as a PDF, save it in /public as
-// "Zeidane-Cheikh-CV.pdf", then change null to "/Zeidane-Cheikh-CV.pdf".
-// While this is null, "Download CV" scrolls to the CV section instead.
-export const cvPdfPath: string | null = null;
+// The 1-page CV PDF lives in /public. Files in /public are served from the
+// site's root, so public/Zeidane-Cheikh-CV.pdf is at /Zeidane-Cheikh-CV.pdf.
+// Set this to null to hide the download and make "Download CV" scroll to the
+// CV section instead.
+export const cvPdfPath: string | null = "/Zeidane-Cheikh-CV.pdf";
 
 export type Project = {
   slug: string;
