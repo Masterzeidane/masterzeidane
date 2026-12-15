@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import type { Project } from "@/lib/content";
 import { useCanHover } from "@/lib/useCanHover";
-import { springs } from "@/lib/springs";
+import { pressScale, springs } from "@/lib/springs";
 
 // Effect 3: on hover the card lifts 4 px, its image zooms to 1.05x, and the
 // label slides in.
@@ -69,6 +69,10 @@ export function ProjectCard({ project }: { project: Project }) {
       initial={animated ? "rest" : undefined}
       animate={animated ? "rest" : undefined}
       whileHover={animated ? "hover" : undefined}
+      // Press: the whole card shrinks to 98.5% (less than a button's 97%,
+      // because it's bigger). This works on touch screens too.
+      whileTap={reduceMotion ? undefined : { scale: pressScale.card }}
+      transition={{ scale: springs.press }}
     >
       {mainIsInternal ? (
         <Link href={mainHref} className="card-main">

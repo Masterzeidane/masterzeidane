@@ -37,7 +37,7 @@ Then open http://localhost:3000.
 
 ## The spring presets (`lib/springs.ts`)
 
-Every animation uses one of six springs. A spring has no duration: Motion simulates a weight on a spring until it stops. `stiffness` is how hard the spring pulls toward the target, and `damping` is the friction that slows it down. More stiffness means faster; less damping means more bounce.
+Every animation uses one of seven springs. A spring has no duration: Motion simulates a weight on a spring until it stops. `stiffness` is how hard the spring pulls toward the target, and `damping` is the friction that slows it down. More stiffness means faster; less damping means more bounce.
 
 | Name | Stiffness / damping | Used for |
 |---|---|---|
@@ -47,6 +47,7 @@ Every animation uses one of six springs. A spring has no duration: Motion simula
 | pop | 520 / 16 | skill chips and the card label: quick and bouncy |
 | lead | 620 / 36 | the front edge of the nav pill |
 | trail | 190 / 19 | the back edge of the nav pill |
+| press | 550 / 30 | buttons and cards shrinking when pressed: settles in about 120 ms |
 
 The marquee is the one thing that is not a spring. It never stops or lands, so it moves at a steady speed (`linear`) on purpose.
 
@@ -98,6 +99,16 @@ To keep it to `transform` only, the pill is a 1 px wide bar. It is moved with `t
 
 On resize, or when the fonts finish loading, the links change width, so the pill snaps to the new place without animating.
 
+### 7. Hero fade and press feedback (`components/HeroFade.tsx`, `components/PressLink.tsx`)
+
+The availability line and the two hero buttons come in just after the headline: each fades in, clears from a 2 px blur and rises 16 px, starting 0.35 s and 0.45 s after load, so the headline, the line and the buttons read as one sequence. Opacity and blur use a short ease-out tween (`fade`), because a fade has no weight to overshoot; the rise uses the `soft` spring.
+
+Every button now answers a press: buttons shrink to 97% and project cards to 98.5% on the quick `press` spring (550/30), then spring back. `PressLink` sets `initial={{ transform: "scale(1)" }}` because without a resting transform Motion would start the first press from `scale(0)`.
+
+Most of the motion is now written as `transform` strings ("translateY(16px)", "scale(0.97)") instead of Motion's `y` and `scale` shorthands. A string runs on the browser's compositor thread; a shorthand is recalculated by JavaScript every frame. The magnetic button keeps shorthands, because its `x` and `y` follow the cursor as shorthands and a string would overwrite them.
+
+The marquee now pauses when it's off screen (`useInView` sets `data-paused`), and sections stop 72 px below the top when a nav link scrolls to them, so the sticky nav never covers their titles.
+
 ## Reduced motion
 
 When the visitor's system asks for less motion (`prefers-reduced-motion`), every transition becomes `duration: 0`, so things are simply there: the headline appears at once, sections and chips appear without moving, the nav pill jumps, the magnetic pull and card hover are off, and the marquee stops and wraps onto lines. `globals.css` also forces anything marked `data-reveal` to be visible, for the moment before JavaScript loads.
@@ -130,6 +141,10 @@ Answer each one with no notes and no AI.
 16. How does the nav pill stretch? Which edge uses `lead` and which uses `trail` when it moves right, and when it moves left?
 17. Why is the pill a 1 px bar scaled with `scaleX` instead of a bar whose `width` is animated?
 18. Why is the marquee the one animation that isn't a spring?
+19. Why do the hero's subtitle and buttons use a tween for opacity and blur but a spring for the rise?
+20. What's the difference between `transform: "translateY(16px)"` and Motion's `y: 16`, and why does the magnetic button still use `y`?
+21. Why does a card shrink to 0.985 when pressed but a button to 0.97?
+22. Why does the marquee pause when it's off screen, and how does the code know?
 
 ## Hands-on checks
 

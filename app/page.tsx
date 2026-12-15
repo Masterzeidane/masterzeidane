@@ -8,6 +8,8 @@ import { MagneticButton } from "@/components/MagneticButton";
 import { ProjectCard } from "@/components/ProjectCard";
 import { RevealChip, RevealGroup, RevealItem } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
+import { HeroFade } from "@/components/HeroFade";
+import { PressLink } from "@/components/PressLink";
 import { about, cvPdfPath, person, projects, skillGroups, stack, timeline } from "@/lib/content";
 
 export default function Home() {
@@ -19,15 +21,17 @@ export default function Home() {
         <header id="top" className="hero">
           <p className="eyebrow">{person.fullName} ({person.shortName})</p>
           <WordReveal text={person.headline} />
-          <p className="availability">{person.availability}</p>
-          <div className="hero-buttons">
+          <HeroFade delay={0.35}>
+            <p className="availability">{person.availability}</p>
+          </HeroFade>
+          <HeroFade delay={0.45} className="hero-buttons">
             <MagneticButton href="#projects" variant="primary">
               View projects
             </MagneticButton>
             <MagneticButton href={cvPdfPath ?? "#cv"} download={cvPdfPath !== null}>
               Download CV
             </MagneticButton>
-          </div>
+          </HeroFade>
         </header>
 
         {/* 2. Projects: can they ship something real? */}
@@ -70,9 +74,9 @@ export default function Home() {
             <RevealItem className="cv-head">
               <h2 className="section-title">CV</h2>
               {cvPdfPath ? (
-                <a className="btn btn-primary" href={cvPdfPath} download>
+                <PressLink className="btn btn-primary" href={cvPdfPath} download>
                   Download the PDF
-                </a>
+                </PressLink>
               ) : (
                 // PLACEHOLDER: shown until cvPdfPath is set in lib/content.ts
                 <span className="placeholder">PDF coming soon</span>

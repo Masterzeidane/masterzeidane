@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
 import { useCanHover } from "@/lib/useCanHover";
-import { springs } from "@/lib/springs";
+import { pressScale, springs } from "@/lib/springs";
 
 // Effect 2: the button leans toward the cursor, then springs back.
 //
@@ -11,8 +11,7 @@ import { springs } from "@/lib/springs";
 // While the cursor is near, every pointer move animates x and y toward it with
 // the "follow" spring (900/50): quick and with no visible lag. When the cursor
 // leaves, they spring home with "settle" (280/22), which overshoots once.
-// Pressing the button squashes it slightly; letting go springs it back with
-// "settle" too.
+// Pressing the button shrinks it to 97% on the quick "press" spring.
 
 const PULL_RADIUS = 80; // how far outside the button the pull starts, in px
 const STRENGTH = 0.3; // 0.3 = the button moves 30% of the way to the cursor
@@ -87,8 +86,11 @@ export function MagneticButton({ href, children, variant = "secondary", download
       download={download}
       className={`btn btn-${variant}`}
       style={enabled ? { x, y } : undefined}
-      whileTap={reduceMotion ? undefined : { scale: 0.96 }}
-      transition={springs.settle}
+      // Press: shrink to 97% on the quick "press" spring. (This one uses the
+      // scale shorthand, because x and y are already shorthands here; a
+      // transform string would overwrite them.)
+      whileTap={reduceMotion ? undefined : { scale: pressScale.button }}
+      transition={{ scale: springs.press }}
     >
       {children}
     </motion.a>

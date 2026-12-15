@@ -82,7 +82,9 @@ ul { list-style: none; }
 .btn-primary:hover { background: var(--accent-bright); color: #1a1206; }
 
 /* Sections */
-.section { padding-top: 88px; scroll-margin-top: 40px; }
+/* scroll-margin-top keeps a section's title from hiding under the sticky nav
+   when a nav link scrolls to it. */
+.section { padding-top: 88px; scroll-margin-top: 72px; }
 .section-title {
   font-family: var(--font-display), serif; font-weight: 600;
   font-size: clamp(28px, 4.5vw, 36px); line-height: 1.1; letter-spacing: -.02em; margin-bottom: 24px;
@@ -128,7 +130,8 @@ ul { list-style: none; }
   mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 .marquee-track { display: flex; width: max-content; animation: marquee 20s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee:hover .marquee-track,
+.marquee[data-paused] .marquee-track { animation-play-state: paused; }
 .marquee-item {
   margin-right: 12px; padding: 8px 16px; border: 1px solid var(--border);
   border-radius: var(--radius-pill); background: var(--surface); font-size: 14px; white-space: nowrap;
@@ -176,7 +179,7 @@ ul { list-style: none; }
    Anything that starts hidden for an entrance animation is forced visible,
    so nothing waits on JavaScript or on scrolling. */
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
   html { scroll-behavior: auto; }
   .marquee { mask-image: none; }
   .marquee-track { animation: none; width: auto; flex-wrap: wrap; row-gap: 10px; }
