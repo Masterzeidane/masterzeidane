@@ -56,7 +56,8 @@ ul { list-style: none; }
 .availability { color: var(--muted); font-size: 16px; margin-bottom: 32px; }
 
 /* Buttons */
-.hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+/* 24 px gap: more than the two buttons can travel toward each other (10 px each). */
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 24px; }
 .btn {
   display: inline-flex; align-items: center; padding: 12px 20px;
   border-radius: 10px; border: 1px solid var(--border); background: var(--surface);

@@ -43,9 +43,13 @@ It only animates `transform` (the `y` movement). The browser can move an already
 
 With reduced motion on, the component returns a plain `<h1>` with no animation.
 
+The space between words sits outside each mask span, not inside it. The first version put it inside, and the words ran together ("Softwareengineering"), because a browser drops a space at the very end of an inline-block.
+
 ### 2. Magnetic button (`components/MagneticButton.tsx`)
 
-`x` and `y` are motion values: numbers Motion can animate without making React re-render. On every pointer move, the code measures the distance from the cursor to the button's centre. If the cursor is within 80 px of the button's edge, it sets the target to 30% of that distance; otherwise it sets the target to 0.
+`x` and `y` are motion values: numbers Motion can animate without making React re-render. On every pointer move, the code measures the distance from the cursor to the button's centre. If the cursor is within 80 px of the button's edge, it sets the target to 30% of that distance, capped at 10 px (`clamp`); otherwise it sets the target to 0.
+
+The cap matters. The first version had no cap, and a cursor resting on "Download CV" was also within 80 px of "View projects", so that button slid about 30 px sideways and covered the other one. Capping each button at 10 px, with a 24 px gap between them, means they can never touch.
 
 `useSpring` follows those targets with a physics simulation instead of a fixed duration. `stiffness` is how hard the spring pulls, `damping` is how fast the wobble dies, and `mass` is how heavy the button feels. A spring keeps its current speed when the target changes mid-move, so a fast exit looks natural. A 300 ms tween would restart from zero speed.
 
@@ -83,6 +87,8 @@ Answer each one with no notes and no AI.
 10. Why is the marquee list duplicated, and why exactly `-50%`?
 11. What does a visitor see when `prefers-reduced-motion` is on? Go through all five effects.
 12. What does `useCanHover` do on a phone, and why does it start as `false`?
+13. Why did the headline words run together in the first version, and why does moving the space outside the mask fix it?
+14. Why did the two hero buttons overlap in the first version, and what two changes stop it?
 
 ## Hands-on checks
 

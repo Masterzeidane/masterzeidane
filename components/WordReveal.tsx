@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 
 // Effect 1: the hero headline enters word by word.
@@ -38,12 +39,18 @@ export function WordReveal({ text }: { text: string }) {
       {words.map((w, i) => (
         // The outer span is the mask: overflow hidden clips the word
         // while it sits below the line.
-        <span key={i} className="word-mask" aria-hidden="true">
-          <motion.span className="word" variants={word}>
-            {w}
-          </motion.span>
+        //
+        // The space goes OUTSIDE the mask, between two masks. A space at the
+        // very end of an inline-block is thrown away by the browser, so when
+        // it sat inside the mask the words ran together.
+        <Fragment key={i}>
+          <span className="word-mask" aria-hidden="true">
+            <motion.span className="word" variants={word}>
+              {w}
+            </motion.span>
+          </span>
           {i < words.length - 1 ? " " : null}
-        </span>
+        </Fragment>
       ))}
     </motion.h1>
   );

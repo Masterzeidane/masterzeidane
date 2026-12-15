@@ -12,7 +12,12 @@ import { useCanHover } from "@/lib/useCanHover";
 
 const PULL_RADIUS = 80; // how far outside the button the pull starts, in px
 const STRENGTH = 0.3; // 0.3 = the button moves 30% of the way to the cursor
+const MAX_SHIFT = 10; // never move more than 10 px, so the two buttons can't overlap
 const SPRING = { stiffness: 150, damping: 15, mass: 0.1 };
+
+function clamp(value: number): number {
+  return Math.max(-MAX_SHIFT, Math.min(MAX_SHIFT, value));
+}
 
 type Props = {
   href: string;
@@ -50,8 +55,10 @@ export function MagneticButton({ href, children, variant = "secondary", download
         Math.abs(dy) < box.height / 2 + PULL_RADIUS;
 
       // Setting the target. The spring does the moving.
-      x.set(near ? dx * STRENGTH : 0);
-      y.set(near ? dy * STRENGTH : 0);
+      // clamp keeps the shift between -10 and 10 px. Without it, a cursor on
+      // one button pulled the other button 30 px sideways, on top of it.
+      x.set(near ? clamp(dx * STRENGTH) : 0);
+      y.set(near ? clamp(dy * STRENGTH) : 0);
     }
 
     function reset() {
