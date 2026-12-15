@@ -45,6 +45,12 @@ ul { list-style: none; }
 .nav ul { display: flex; gap: 20px; font-size: 14px; }
 .nav ul a { color: var(--muted); text-decoration: none; display: inline-block; padding: 4px 0; transition: color .2s ease; }
 .nav ul a:hover, .nav ul a[aria-current] { color: var(--text); }
+/* Scroll progress: a 2 px accent line along the bottom of the nav bar,
+   stretched from the left with scaleX as you scroll down the page. */
+.scroll-progress {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--accent); transform-origin: left center; pointer-events: none;
+}
 /* The pill: 1 px wide, moved with translateX and stretched with scaleX. */
 .nav-pill {
   position: absolute; left: 0; bottom: -6px; width: 1px; height: 3px;

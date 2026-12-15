@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { springs } from "@/lib/springs";
+// Animate UI: a ready-made scroll progress bar (the thin line under the nav).
+import { ScrollProgress, ScrollProgressProvider } from "@animate-ui/react/primitives/scroll-progress";
 
 // A plain top nav with one moving part: a stretchy pill under the link of the
 // section you're reading.
@@ -103,7 +105,12 @@ export function Nav({ spy = false }: { spy?: boolean }) {
   }, [active]);
 
   return (
+    // ScrollProgressProvider (global) reads how far down the page you are.
+    // ScrollProgress draws it as a bar stretched with scaleX (a transform),
+    // smoothed by the "follow" spring so it tracks the scroll without lag.
+    <ScrollProgressProvider global transition={{ stiffness: springs.follow.stiffness, damping: springs.follow.damping }}>
     <div className="nav-bar">
+    <ScrollProgress mode="scaleX" className="scroll-progress" aria-hidden="true" />
     <nav className="nav" aria-label="Main">
       <Link href="/" className="nav-name">
         Zidane<span className="accent">.</span>
@@ -131,5 +138,6 @@ export function Nav({ spy = false }: { spy?: boolean }) {
       </div>
     </nav>
     </div>
+    </ScrollProgressProvider>
   );
 }

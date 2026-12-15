@@ -10,6 +10,8 @@ import { RevealChip, RevealGroup, RevealItem } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
 import { HeroFade } from "@/components/HeroFade";
 import { PressLink } from "@/components/PressLink";
+// Animate UI: on hover the label slides out and an identical copy slides in.
+import { SlidingText } from "@animate-ui/react/primitives/texts/sliding";
 import { about, cvPdfPath, person, projects, skillGroups, stack, timeline } from "@/lib/content";
 
 export default function Home() {
@@ -26,10 +28,10 @@ export default function Home() {
           </HeroFade>
           <HeroFade delay={0.45} className="hero-buttons">
             <MagneticButton href="#projects" variant="primary">
-              View projects
+              <SlidingText text="View projects" />
             </MagneticButton>
             <MagneticButton href={cvPdfPath ?? "#cv"} download={cvPdfPath !== null}>
-              Download CV
+              <SlidingText text="Download CV" />
             </MagneticButton>
           </HeroFade>
         </header>
@@ -119,9 +121,9 @@ export default function Home() {
             <RevealItem>
               <h2 className="section-title">Contact</h2>
               <ul className="contact">
-                <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
-                <li><a href={person.linkedin}>LinkedIn</a></li>
-                <li><a href={person.github}>GitHub</a></li>
+                <li><a href={`mailto:${person.email}`}><SlidingText text={person.email} /></a></li>
+                <li><a href={person.linkedin}><SlidingText text="LinkedIn" /></a></li>
+                <li><a href={person.github}><SlidingText text="GitHub" /></a></li>
               </ul>
             </RevealItem>
           </RevealGroup>

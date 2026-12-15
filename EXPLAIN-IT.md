@@ -109,6 +109,14 @@ Most of the motion is now written as `transform` strings ("translateY(16px)", "s
 
 The marquee now pauses when it's off screen (`useInView` sets `data-paused`), and sections stop 72 px below the top when a nav link scrolls to them, so the sticky nav never covers their titles.
 
+### 8. Animate UI components (`@animate-ui/react`)
+
+Three ready-made components from the Animate UI library, built on Motion:
+
+- **Scroll progress** (`components/Nav.tsx`): a 2 px accent line along the bottom of the nav grows from left to right as you scroll down the page. `ScrollProgressProvider global` reads the page's scroll position (0 at the top, 1 at the bottom) with Motion's `useScroll`, smooths it with the `follow` spring, and `ScrollProgress mode="scaleX"` stretches the line with `scaleX`, a transform.
+- **Card tilt** (`components/ProjectCard.tsx`): `Tilt` measures where the mouse is over the card, from -1 to 1 on each axis, and turns `TiltContent` up to 6 degrees toward it with `rotateX` and `rotateY`, on the `follow` spring. `perspective: 900px` is what makes the rotation look 3D: the smaller the number, the stronger the effect. `maxTilt` is 0 on touch screens and with reduced motion.
+- **Sliding labels** (`app/page.tsx`): `SlidingText` puts a hidden copy of the label just above it. On hover, both slide down together, so the label leaves through the bottom and the copy takes its place. The outer span has `overflow: clip`, which hides whatever is outside the line. The copy has `aria-hidden`, so screen readers read the label once.
+
 ## Reduced motion
 
 When the visitor's system asks for less motion (`prefers-reduced-motion`), every transition becomes `duration: 0`, so things are simply there: the headline appears at once, sections and chips appear without moving, the nav pill jumps, the magnetic pull and card hover are off, and the marquee stops and wraps onto lines. `globals.css` also forces anything marked `data-reveal` to be visible, for the moment before JavaScript loads.
@@ -145,6 +153,10 @@ Answer each one with no notes and no AI.
 20. What's the difference between `transform: "translateY(16px)"` and Motion's `y: 16`, and why does the magnetic button still use `y`?
 21. Why does a card shrink to 0.985 when pressed but a button to 0.97?
 22. Why does the marquee pause when it's off screen, and how does the code know?
+23. What does `perspective` do in the card tilt, and what happens if you make it smaller?
+24. How does the scroll progress bar turn "how far down the page I am" into a line on screen? Which property changes?
+25. How does `SlidingText` make the label look like it rolls over, and why can't you see the copy at rest?
+26. What does a library component like Animate UI's save you, and what do you still need to understand before you ship it?
 
 ## Hands-on checks
 

@@ -5,6 +5,8 @@ import { motion, useReducedMotion, type Variants } from "motion/react";
 import type { Project } from "@/lib/content";
 import { useCanHover } from "@/lib/useCanHover";
 import { pressScale, springs } from "@/lib/springs";
+// Animate UI: Tilt turns the card a few degrees toward the pointer, in 3D.
+import { Tilt, TiltContent } from "@animate-ui/react/primitives/effects/tilt";
 
 // Effect 3: on hover the card lifts 4 px, its image zooms to 1.05x, and the
 // label slides in.
@@ -63,6 +65,16 @@ export function ProjectCard({ project }: { project: Project }) {
   );
 
   return (
+    // Tilt listens to the mouse over the card and rotates TiltContent up to
+    // 6 degrees toward it (rotateX / rotateY, transforms only), on the "follow"
+    // spring. maxTilt is 0 on touch screens and with reduced motion, so the
+    // card stays flat there. Animate UI also turns it off under reduced motion.
+    <Tilt
+      maxTilt={animated ? 6 : 0}
+      perspective={900}
+      transition={{ stiffness: springs.follow.stiffness, damping: springs.follow.damping }}
+    >
+    <TiltContent>
     <motion.article
       className="card"
       variants={animated ? card : undefined}
@@ -108,5 +120,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </motion.span>
       </div>
     </motion.article>
+    </TiltContent>
+    </Tilt>
   );
 }
