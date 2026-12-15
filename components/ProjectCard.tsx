@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import type { Project } from "@/lib/content";
 import { useCanHover } from "@/lib/useCanHover";
+import { springs } from "@/lib/springs";
 
 // Effect 3: on hover the card lifts 4 px, its image zooms to 1.05x, and the
 // label slides in.
@@ -13,22 +14,24 @@ import { useCanHover } from "@/lib/useCanHover";
 // the parent's state down to them. The image frame has overflow: hidden, so the
 // zoomed image is clipped and never spills out of the card.
 
+// Each part has its own spring, chosen for what it is:
+// the card lands ("settle", 280/22), the big image moves gently ("soft", 260/24),
+// and the small label pops ("pop", 520/16).
+
 const card: Variants = {
-  rest: { y: 0 },
-  hover: { y: -4 },
+  rest: { y: 0, transition: springs.settle },
+  hover: { y: -4, transition: springs.settle },
 };
 
 const image: Variants = {
-  rest: { scale: 1 },
-  hover: { scale: 1.05 },
+  rest: { scale: 1, transition: springs.soft },
+  hover: { scale: 1.05, transition: springs.soft },
 };
 
 const label: Variants = {
-  rest: { opacity: 0, x: -8 },
-  hover: { opacity: 1, x: 0 },
+  rest: { opacity: 0, x: -8, transition: springs.pop },
+  hover: { opacity: 1, x: 0, transition: springs.pop },
 };
-
-const ease = { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const };
 
 export function ProjectCard({ project }: { project: Project }) {
   const reduceMotion = useReducedMotion();
@@ -42,10 +45,12 @@ export function ProjectCard({ project }: { project: Project }) {
 
   const thumbnail = (
     <div className="card-frame">
-      <motion.div className="card-image" variants={animated ? image : undefined} transition={ease}>
+      <motion.div className="card-image" variants={animated ? image : undefined}>
         {project.imageSrc ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={project.imageSrc} alt={project.imageAlt} />
+          // loading="lazy": the browser only downloads it when it's about to
+          // scroll into view, so the first screen loads faster.
+          <img src={project.imageSrc} alt={project.imageAlt} loading="lazy" decoding="async" />
         ) : (
           // PLACEHOLDER panel until a real screenshot is added in content.ts
           <span className="card-placeholder">
@@ -64,7 +69,6 @@ export function ProjectCard({ project }: { project: Project }) {
       initial={animated ? "rest" : undefined}
       animate={animated ? "rest" : undefined}
       whileHover={animated ? "hover" : undefined}
-      transition={ease}
     >
       {mainIsInternal ? (
         <Link href={mainHref} className="card-main">
@@ -95,7 +99,6 @@ export function ProjectCard({ project }: { project: Project }) {
           className="card-label"
           aria-hidden="true"
           variants={animated ? label : undefined}
-          transition={ease}
         >
           {project.hoverLabel}
         </motion.span>

@@ -7,6 +7,12 @@
   --muted: #9098a4;
   --accent: #e0a95e;
   --accent-bright: #f0be77;
+  /* Three radii, used by hierarchy: big containers, buttons and inner
+     frames, and fully round chips. The inner frame of a card is
+     card radius minus card padding (16 - 6 = 10), so the corners nest. */
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,30 +34,37 @@ ul { list-style: none; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 .accent { color: var(--accent); }
 
-/* Nav */
+/* Nav: sticks to the top so the pill can follow you down the page. */
+.nav-bar { position: sticky; top: 0; z-index: 10; background: rgba(14, 17, 22, .94); border-bottom: 1px solid var(--border); }
 .nav {
-  max-width: 760px; margin: 0 auto; padding: 20px 24px;
+  max-width: 760px; margin: 0 auto; padding: 16px 24px;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.nav-name { font-family: var(--font-display), serif; font-weight: 600; font-size: 20px; text-decoration: none; }
-.nav ul { display: flex; gap: 18px; font-size: 14px; }
-.nav ul a { color: var(--muted); text-decoration: none; }
-.nav ul a:hover { color: var(--text); }
-@media (max-width: 480px) { .nav ul { gap: 12px; font-size: 13px; } }
+.nav-name { font-family: var(--font-display), serif; font-weight: 600; font-size: 20px; letter-spacing: -.02em; text-decoration: none; }
+.nav-links { position: relative; }
+.nav ul { display: flex; gap: 20px; font-size: 14px; }
+.nav ul a { color: var(--muted); text-decoration: none; display: inline-block; padding: 4px 0; transition: color .2s ease; }
+.nav ul a:hover, .nav ul a[aria-current] { color: var(--text); }
+/* The pill: 1 px wide, moved with translateX and stretched with scaleX. */
+.nav-pill {
+  position: absolute; left: 0; bottom: -6px; width: 1px; height: 3px;
+  background: var(--accent); border-radius: var(--radius-pill);
+  transform-origin: left center; pointer-events: none;
+}
+@media (max-width: 480px) { .nav ul { gap: 14px; font-size: 13px; } }
 
 /* Hero */
 .hero { padding: 72px 0 24px; }
-.eyebrow {
-  font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--accent); font-weight: 600; margin-bottom: 18px;
-}
+.eyebrow { font-size: 15px; color: var(--accent); font-weight: 600; margin-bottom: 18px; }
 .hero-title {
   font-family: var(--font-display), serif; font-weight: 600;
-  font-size: clamp(36px, 7vw, 60px); line-height: 1.08; letter-spacing: -.01em;
+  font-size: clamp(36px, 7vw, 60px); line-height: 1.05; letter-spacing: -.025em;
   margin-bottom: 20px; max-width: 18ch;
 }
 /* The mask for each word: anything below the line is clipped. */
-.word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+/* Padding above and below gives the spring's small overshoot room, so the
+   tops of letters aren't clipped. The negative margins cancel it in the layout. */
+.word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding: .1em 0 .08em; margin: -.1em 0 -.08em; }
 .word { display: inline-block; }
 .availability { color: var(--muted); font-size: 16px; margin-bottom: 32px; }
 
@@ -60,7 +73,7 @@ ul { list-style: none; }
 .hero-buttons { display: flex; flex-wrap: wrap; gap: 24px; }
 .btn {
   display: inline-flex; align-items: center; padding: 12px 20px;
-  border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+  border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface);
   color: var(--text); text-decoration: none; font-size: 15px; font-weight: 500;
   transition: border-color .2s ease, background-color .2s ease, color .2s ease;
 }
@@ -69,25 +82,23 @@ ul { list-style: none; }
 .btn-primary:hover { background: var(--accent-bright); color: #1a1206; }
 
 /* Sections */
-.section { padding-top: 88px; scroll-margin-top: 16px; }
-.label {
-  font-family: var(--font-body), sans-serif;
-  font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--muted); font-weight: 600; margin-bottom: 24px;
+.section { padding-top: 88px; scroll-margin-top: 40px; }
+.section-title {
+  font-family: var(--font-display), serif; font-weight: 600;
+  font-size: clamp(28px, 4.5vw, 36px); line-height: 1.1; letter-spacing: -.02em; margin-bottom: 24px;
 }
-.sublabel { font-size: 13px; color: var(--muted); font-weight: 600; margin: 28px 0 12px; }
-
+.sublabel { font-size: 14px; color: var(--muted); font-weight: 600; margin: 28px 0 12px; }
 /* Project cards */
 .cards { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .card {
-  border: 1px solid var(--border); border-radius: 14px; padding: 16px 16px 20px;
+  border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 6px 6px 20px;
   background: var(--surface); transition: border-color .2s ease;
 }
 .card:hover { border-color: var(--accent); }
 .card-main { display: block; text-decoration: none; }
-.card-main h3 { font-family: var(--font-display), serif; font-weight: 600; font-size: 21px; margin: 14px 0 6px; }
+.card-main h3 { font-family: var(--font-display), serif; font-weight: 600; font-size: 22px; letter-spacing: -.02em; margin: 14px 10px 6px; }
 /* The frame clips the zoomed image so it never spills out. */
-.card-frame { overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 10; background: var(--bg); }
+.card-frame { overflow: hidden; border-radius: var(--radius-md); aspect-ratio: 16 / 10; background: var(--bg); }
 .card-image, .card-image img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .card-placeholder {
   height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -95,12 +106,13 @@ ul { list-style: none; }
   background: radial-gradient(circle at 30% 20%, rgba(224,169,94,.16), transparent 60%), var(--bg);
 }
 .card-placeholder small { font-family: var(--font-body), sans-serif; font-size: 12px; color: var(--muted); }
-.card-summary { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+.card-summary { color: var(--muted); font-size: 15px; margin: 0 10px 14px; }
+.card .tags, .card-links { margin-left: 10px; margin-right: 10px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag {
   font-size: 12.5px; font-weight: 500; color: var(--accent);
   background: rgba(224,169,94,.10); border: 1px solid rgba(224,169,94,.22);
-  padding: 4px 10px; border-radius: 999px;
+  padding: 4px 10px; border-radius: var(--radius-pill);
 }
 .card-links { display: flex; align-items: center; gap: 16px; margin-top: 16px; font-size: 14px; font-weight: 500; }
 .card-links a { color: var(--accent); text-decoration: none; }
@@ -119,18 +131,34 @@ ul { list-style: none; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee-item {
   margin-right: 12px; padding: 8px 16px; border: 1px solid var(--border);
-  border-radius: 999px; background: var(--surface); font-size: 14px; white-space: nowrap;
+  border-radius: var(--radius-pill); background: var(--surface); font-size: 14px; white-space: nowrap;
 }
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
-/* CV and contact */
+/* CV */
+.cv-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 8px; }
+.cv-head .section-title { margin-bottom: 0; }
 .placeholder {
-  border: 1px dashed var(--accent); border-radius: 10px; padding: 14px 16px;
+  border: 1px dashed var(--accent); border-radius: var(--radius-md); padding: 10px 14px;
   color: var(--accent-bright); font-size: 14px;
 }
+/* Timeline: dates in a fixed column on the left, a thin line joining the entries. */
+.timeline { list-style: none; margin: 24px 0 8px; border-left: 1px solid var(--border); }
+.timeline-entry { position: relative; padding: 0 0 26px 24px; }
+.timeline-entry::before {
+  content: ""; position: absolute; left: -5px; top: 9px; width: 9px; height: 9px;
+  border-radius: var(--radius-pill); background: var(--bg); border: 2px solid var(--accent);
+}
+.timeline-when { font-size: 13px; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.timeline-title { font-family: var(--font-display), serif; font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; margin: 2px 0 4px; }
+.timeline-detail { color: var(--muted); font-size: 15px; max-width: 62ch; }
+.skill-groups { display: grid; gap: 4px 28px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.skill-group .sublabel { margin-top: 20px; }
+
+/* Contact */
 .contact { display: flex; flex-wrap: wrap; gap: 20px; font-size: 16px; }
 .contact a { color: var(--accent); text-decoration: none; }
 .contact a:hover { color: var(--accent-bright); }
@@ -139,13 +167,16 @@ ul { list-style: none; }
 
 /* Case study page */
 .case-study { padding-top: 48px; padding-bottom: 64px; }
-.case-study h1 { font-family: var(--font-display), serif; font-size: clamp(36px, 7vw, 52px); margin: 16px 0 8px; }
-.case-study h2 { font-family: var(--font-display), serif; font-size: 24px; margin: 36px 0 12px; }
+.case-study h1 { font-family: var(--font-display), serif; font-size: clamp(36px, 7vw, 52px); letter-spacing: -.025em; margin: 16px 0 8px; }
+.case-study h2 { font-family: var(--font-display), serif; font-size: 24px; letter-spacing: -.02em; margin: 36px 0 12px; }
 .case-study a { color: var(--accent); }
 .back { text-decoration: none; font-size: 14px; }
 
-/* Reduced motion: the marquee stops and shows every item once, wrapped. */
+/* Reduced motion: the marquee stops and shows every item once, wrapped.
+   Anything that starts hidden for an entrance animation is forced visible,
+   so nothing waits on JavaScript or on scrolling. */
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
   html { scroll-behavior: auto; }
   .marquee { mask-image: none; }
   .marquee-track { animation: none; width: auto; flex-wrap: wrap; row-gap: 10px; }

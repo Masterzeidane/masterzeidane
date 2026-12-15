@@ -42,7 +42,7 @@ export const projects: Project[] = [
     liveUrl: "https://deedtracker.vercel.app",
     githubUrl: null, // the repo is private; make it public first if you want a link
     caseStudyUrl: "/projects/deedtracker",
-    hoverLabel: "Case study →",
+    hoverLabel: "Read the case study",
     imageAlt: "DeedTracker screenshot",
     imageSrc: null, // PLACEHOLDER: add public/projects/deedtracker.png
   },
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     liveUrl: "https://masterzeidane.vercel.app",
     githubUrl: "https://github.com/Masterzeidane/masterzeidane",
     caseStudyUrl: null,
-    hoverLabel: "View code →",
+    hoverLabel: "View the code",
     imageAlt: "Portfolio screenshot",
     imageSrc: null, // PLACEHOLDER: add public/projects/portfolio.png
   },
@@ -68,3 +68,57 @@ export const about = [
 ];
 
 export const stack = ["Next.js", "React", "TypeScript", "Supabase", "Vercel", "GitHub"];
+
+// The CV section. Every line below is copied from the CV (Mercor layout,
+// 13 Dec 2026). Change the CV first, then this, so the two always match.
+
+export type TimelineEntry = {
+  when: string;
+  title: string;
+  detail: string;
+};
+
+export const timeline: TimelineEntry[] = [
+  {
+    when: "Dec 2026",
+    title: "Restaurant website demos",
+    detail:
+      "Built and deployed 3 demo websites for local restaurants and pitched them to 25+ businesses near Bandar Sunway.",
+  },
+  {
+    when: "Nov 2026 to now",
+    title: "DeedTracker",
+    detail:
+      "Deed and prayer tracker with magic-link sign-in, invite-only sign-up, a Supabase Postgres database with versioned migrations, and 730+ automated tests.",
+  },
+  {
+    when: "2026",
+    title: "Quiz app",
+    detail: "University group project in Java Swing. I led the team.",
+  },
+  {
+    when: "Apr 2025 to Feb 2028",
+    title: "BSc (Hons) Software Engineering, Taylor's University",
+    detail:
+      "Led a 5-person security and safety evaluation of a food delivery API, and a 4-person software process assessment.",
+  },
+];
+
+export const skillGroups: { name: string; items: string[] }[] = [
+  {
+    name: "Full-stack web",
+    items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui", "Supabase", "Zod", "Vercel"],
+  },
+  {
+    name: "AI applications",
+    items: ["Claude API", "Structured AI output with validation", "Writing and testing prompts", "Checking AI claims against data"],
+  },
+  {
+    name: "Software engineering",
+    items: ["Vitest", "Git and GitHub", "Specs and decision records", "Security evaluation", "SDLC"],
+  },
+  {
+    name: "Languages",
+    items: ["Java", "SQL", "HTML", "CSS", "Arabic (native)", "English (intermediate)", "French (beginner)"],
+  },
+];

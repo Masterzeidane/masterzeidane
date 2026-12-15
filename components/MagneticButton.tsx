@@ -1,19 +1,22 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useMotionValue, useSpring, useReducedMotion } from "motion/react";
+import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
 import { useCanHover } from "@/lib/useCanHover";
+import { springs } from "@/lib/springs";
 
 // Effect 2: the button leans toward the cursor, then springs back.
 //
 // x and y are motion values: they change without re-rendering React.
-// useSpring follows them with a simulated spring instead of a fixed-duration
-// tween, so the button overshoots a little and settles when you let go.
+// While the cursor is near, every pointer move animates x and y toward it with
+// the "follow" spring (900/50): quick and with no visible lag. When the cursor
+// leaves, they spring home with "settle" (280/22), which overshoots once.
+// Pressing the button squashes it slightly; letting go springs it back with
+// "settle" too.
 
 const PULL_RADIUS = 80; // how far outside the button the pull starts, in px
 const STRENGTH = 0.3; // 0.3 = the button moves 30% of the way to the cursor
 const MAX_SHIFT = 10; // never move more than 10 px, so the two buttons can't overlap
-const SPRING = { stiffness: 150, damping: 15, mass: 0.1 };
 
 function clamp(value: number): number {
   return Math.max(-MAX_SHIFT, Math.min(MAX_SHIFT, value));
@@ -34,18 +37,18 @@ export function MagneticButton({ href, children, variant = "secondary", download
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, SPRING);
-  const springY = useSpring(y, SPRING);
 
   useEffect(() => {
     if (!enabled) return;
+    let pulled = false;
 
     function onPointerMove(event: PointerEvent) {
       const el = ref.current;
       if (!el) return;
       const box = el.getBoundingClientRect();
-      const centerX = box.left + box.width / 2;
-      const centerY = box.top + box.height / 2;
+      // Measure from the button's resting place, not where it has moved to.
+      const centerX = box.left + box.width / 2 - x.get();
+      const centerY = box.top + box.height / 2 - y.get();
       const dx = event.clientX - centerX;
       const dy = event.clientY - centerY;
 
@@ -54,23 +57,26 @@ export function MagneticButton({ href, children, variant = "secondary", download
         Math.abs(dx) < box.width / 2 + PULL_RADIUS &&
         Math.abs(dy) < box.height / 2 + PULL_RADIUS;
 
-      // Setting the target. The spring does the moving.
-      // clamp keeps the shift between -10 and 10 px. Without it, a cursor on
-      // one button pulled the other button 30 px sideways, on top of it.
-      x.set(near ? clamp(dx * STRENGTH) : 0);
-      y.set(near ? clamp(dy * STRENGTH) : 0);
+      if (near) {
+        pulled = true;
+        animate(x, clamp(dx * STRENGTH), springs.follow);
+        animate(y, clamp(dy * STRENGTH), springs.follow);
+      } else if (pulled) {
+        release();
+      }
     }
 
-    function reset() {
-      x.set(0);
-      y.set(0);
+    function release() {
+      pulled = false;
+      animate(x, 0, springs.settle);
+      animate(y, 0, springs.settle);
     }
 
     window.addEventListener("pointermove", onPointerMove);
-    document.addEventListener("pointerleave", reset);
+    document.addEventListener("pointerleave", release);
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
-      document.removeEventListener("pointerleave", reset);
+      document.removeEventListener("pointerleave", release);
     };
   }, [enabled, x, y]);
 
@@ -80,7 +86,9 @@ export function MagneticButton({ href, children, variant = "secondary", download
       href={href}
       download={download}
       className={`btn btn-${variant}`}
-      style={enabled ? { x: springX, y: springY } : undefined}
+      style={enabled ? { x, y } : undefined}
+      whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+      transition={springs.settle}
     >
       {children}
     </motion.a>
